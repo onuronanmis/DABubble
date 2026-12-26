@@ -1,0 +1,89 @@
+@use 'mixins' as *;
+
+:host {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  gap: 1.5rem;
+  max-width: 120rem;
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: 4.6875rem 4.6875rem 3rem;
+}
+
+.auth-header {
+  justify-self: start;
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-radius: 0.5rem;
+
+  @include focus-ring;
+}
+
+.auth-card {
+  align-self: center;
+  width: 100%;
+  max-width: 37.875rem;
+  padding: 2.5rem 3.3125rem;
+  border-radius: 1.875rem;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-header);
+}
+
+.legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.legal-link {
+  display: block;
+  padding: 0.5625rem 0.875rem;
+  border: 1px solid transparent;
+  border-radius: 1.875rem;
+  color: var(--color-primary-light);
+  transition:
+    border-color var(--transition),
+    color var(--transition);
+
+  @include hover {
+    border-color: var(--color-line);
+    color: var(--color-primary);
+  }
+
+  @include focus-ring;
+}
+
+@include below-tablet {
+  :host {
+    padding: 2rem 1rem 1.5rem;
+  }
+
+  .auth-header {
+    justify-self: center;
+  }
+
+  .logo-mark {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  .logo-name {
+    width: 8.4375rem;
+    height: auto;
+  }
+
+  .auth-card {
+    align-self: start;
+    padding: 1.25rem;
+  }
+
+  .legal-links {
+    gap: 0.5rem;
+  }
+}
