@@ -1,0 +1,8 @@
+@if (toastService.message()) {
+  <p class="toast-message" animate.enter="toast-enter">
+    @if (toastService.icon()) {
+      <span class="toast-icon" [style.mask-image]="iconMask()"></span>
+    }
+    {{ toastService.message() }}
+  </p>
+}

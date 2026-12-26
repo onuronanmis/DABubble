@@ -1,0 +1,18 @@
+<label class="input-box" [class.has-error]="errorMessage()">
+  @if (icon()) {
+    <span class="input-icon" [style.mask-image]="iconMask()"></span>
+  }
+  <input
+    class="text-input"
+    [id]="inputId()"
+    [type]="type()"
+    [formControl]="control()"
+    [placeholder]="label()"
+    [autocomplete]="autocomplete()"
+    [attr.inputmode]="keyboard()"
+    [attr.aria-label]="label()"
+    [attr.aria-invalid]="!!errorMessage()"
+    [attr.aria-describedby]="errorId()"
+  />
+</label>
+<p class="error-message" aria-live="polite" [id]="errorId()">{{ errorMessage() }}</p>

@@ -1,0 +1,59 @@
+@use 'mixins' as *;
+
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0.6875rem 1.5rem;
+  border: 1px solid transparent;
+  border-radius: 1.5625rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.5625rem;
+  color: var(--color-surface);
+  background-color: var(--color-primary);
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition);
+
+  @include hover {
+    background-color: var(--color-primary-light);
+  }
+
+  @include focus-ring;
+
+  &:active {
+    background-color: var(--color-primary);
+  }
+}
+
+:host(.secondary-button) {
+  border-color: var(--color-primary-light);
+  color: var(--color-primary);
+  background-color: transparent;
+
+  @include hover {
+    border-color: transparent;
+    color: var(--color-surface);
+    background-color: var(--color-primary-hover);
+  }
+
+  &:active {
+    border-color: transparent;
+    color: var(--color-surface);
+    background-color: var(--color-primary);
+  }
+}
+
+:host(:disabled) {
+  background-color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+:host(.secondary-button:disabled) {
+  border-color: var(--color-text-muted);
+  color: var(--color-text-muted);
+  background-color: transparent;
+}
