@@ -1,0 +1,24 @@
+<fieldset class="avatar-options">
+  <legend class="options-title">Aus der Liste wählen</legend>
+  <div class="options-row">
+    @for (avatarName of avatarNames; track avatarName) {
+      <label class="avatar-option">
+        <input
+          class="avatar-radio"
+          type="radio"
+          name="avatar"
+          [checked]="avatarName === selectedAvatar()"
+          [attr.aria-label]="'Avatar ' + ($index + 1)"
+          (change)="selectedAvatar.set(avatarName)"
+        />
+        <img
+          class="avatar-image"
+          alt=""
+          width="64"
+          height="64"
+          [src]="'img/avatars/' + avatarName + '.svg'"
+        />
+      </label>
+    }
+  </div>
+</fieldset>

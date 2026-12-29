@@ -1,0 +1,67 @@
+@use 'mixins' as *;
+
+:host {
+  display: grid;
+  gap: 2rem;
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+.title-row {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  margin-inline: -1.3125rem 0.25rem;
+}
+
+.back-link {
+  display: grid;
+  place-items: center;
+  height: 2.5rem;
+  margin-top: 0.3125rem;
+  border-radius: 50%;
+  color: var(--color-text);
+  transition:
+    color var(--transition),
+    background-color var(--transition);
+
+  @include hover {
+    color: var(--color-primary);
+    background-color: var(--color-page);
+  }
+
+  @include focus-ring;
+}
+
+.back-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  background-color: currentColor;
+  mask: url('/img/icons/arrow-back.svg') center / contain no-repeat;
+}
+
+.page-title {
+  font-size: 2.875rem;
+  line-height: 3.4375rem;
+  color: var(--color-primary);
+}
+
+@include below-tablet {
+  :host {
+    gap: 0.9375rem;
+    font-size: 1.0625rem;
+  }
+
+  .title-row {
+    grid-template-columns: 2.5rem 1fr 2.5rem;
+    margin-inline: 0;
+  }
+
+  .back-link {
+    margin-top: 0;
+  }
+
+  .page-title {
+    font-size: 2rem;
+    line-height: 2.375rem;
+  }
+}
