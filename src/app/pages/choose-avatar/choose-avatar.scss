@@ -1,0 +1,60 @@
+@use 'mixins' as *;
+
+.avatar-content {
+  display: grid;
+  max-width: 29.5rem;
+  margin: 3.5rem auto 0;
+}
+
+.avatar-preview {
+  justify-self: center;
+  width: 10.5rem;
+  height: 10.5rem;
+  border-radius: 50%;
+}
+
+.empty-preview {
+  display: grid;
+  padding: 1rem;
+  background-color: var(--color-primary-light);
+
+  &::before {
+    content: '';
+    background-color: var(--color-page);
+    mask: url('/img/icons/person-filled.svg') center / contain no-repeat;
+  }
+}
+
+.user-name {
+  margin-block: 2rem 0.5rem;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 2.75rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.submit-button {
+  display: flex;
+  margin: 3.875rem 0 0 auto;
+}
+
+@include below-tablet {
+  .avatar-content {
+    max-width: 22.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .avatar-preview {
+    width: 7.5rem;
+    height: 7.5rem;
+  }
+
+  .user-name {
+    margin-top: 1.5rem;
+  }
+
+  .submit-button {
+    margin-top: 1.5rem;
+  }
+}
