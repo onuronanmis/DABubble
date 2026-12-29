@@ -1,0 +1,27 @@
+<app-auth-layout>
+  <app-auth-title heading="Wähle deinen Avatar" backRoute="/sign-up" />
+  <div class="avatar-content">
+    @if (selectedAvatar(); as avatarName) {
+      <img
+        class="avatar-preview"
+        alt="Gewählter Avatar"
+        width="168"
+        height="168"
+        [src]="'img/avatars/' + avatarName + '.svg'"
+      />
+    } @else {
+      <span class="avatar-preview empty-preview"></span>
+    }
+    <p class="user-name">{{ userName }}</p>
+    <app-avatar-picker [(selectedAvatar)]="selectedAvatar" />
+  </div>
+  <button
+    class="submit-button"
+    appButton
+    type="button"
+    [disabled]="!canContinue()"
+    (click)="createAccount()"
+  >
+    Weiter
+  </button>
+</app-auth-layout>
