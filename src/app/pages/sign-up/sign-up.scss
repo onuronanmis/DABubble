@@ -1,0 +1,88 @@
+@use 'mixins' as *;
+
+.intro-text {
+  margin-left: 0.875rem;
+}
+
+.sign-up-form {
+  display: grid;
+  margin-top: 2.5rem;
+}
+
+.privacy-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2rem;
+  margin-top: -0.5rem;
+  font-size: 1rem;
+  color: var(--color-text-legal);
+}
+
+.privacy-checkbox {
+  flex-shrink: 0;
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  color: var(--color-primary-light);
+  cursor: pointer;
+  appearance: none;
+  transition:
+    color var(--transition),
+    background-color var(--transition);
+
+  &::before {
+    content: '';
+    background-color: currentColor;
+    mask: url('/img/icons/check-box-blank.svg') center / contain no-repeat;
+  }
+
+  &:checked::before {
+    mask-image: url('/img/icons/check-box-checked.svg');
+  }
+
+  @include hover {
+    color: var(--color-primary);
+    background-color: var(--color-page);
+  }
+
+  @include focus-ring;
+}
+
+.privacy-link {
+  padding-inline: 0.25rem;
+  border-radius: 0.25rem;
+  font-size: 1.125rem;
+  color: var(--color-primary-light);
+  transition: color var(--transition);
+
+  @include hover {
+    color: var(--color-primary);
+  }
+
+  @include focus-ring;
+}
+
+.submit-button {
+  justify-self: end;
+  margin-top: 2.5rem;
+}
+
+@include below-tablet {
+  .intro-text {
+    margin-left: 0;
+  }
+
+  .sign-up-form {
+    margin-top: 1.25rem;
+  }
+
+  .privacy-row {
+    margin-top: 0;
+  }
+
+  .submit-button {
+    margin-top: 0.9375rem;
+  }
+}
