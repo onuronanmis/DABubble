@@ -1,0 +1,53 @@
+<app-auth-layout>
+  <app-auth-title heading="Konto erstellen" backRoute="/">
+    <p class="intro-text">
+      Mit deinem Namen und deiner E-Mail-Adresse hast du dein neues DABubble-Konto.
+    </p>
+  </app-auth-title>
+  <form class="sign-up-form" novalidate [formGroup]="form" (ngSubmit)="openAvatarPage()">
+    <app-input-field
+      inputId="sign-up-name"
+      label="Name und Nachname"
+      icon="person"
+      autocomplete="name"
+      [control]="form.controls.name"
+      [errorMessages]="nameErrors"
+    />
+    <app-input-field
+      inputId="sign-up-email"
+      label="beispielname@email.com"
+      icon="mail"
+      keyboard="email"
+      autocomplete="email"
+      [control]="form.controls.email"
+      [errorMessages]="emailErrors"
+    />
+    <app-input-field
+      inputId="sign-up-password"
+      label="Passwort"
+      icon="lock"
+      type="password"
+      autocomplete="new-password"
+      [control]="form.controls.password"
+      [errorMessages]="passwordErrors"
+    />
+    <div class="privacy-row">
+      <input
+        class="privacy-checkbox"
+        id="sign-up-privacy"
+        type="checkbox"
+        formControlName="acceptPrivacy"
+      />
+      <label for="sign-up-privacy">
+        Ich stimme der
+        <a class="privacy-link" routerLink="/privacy-policy" target="_blank"
+          >Datenschutzerklärung</a
+        >
+        zu.
+      </label>
+    </div>
+    <button class="submit-button" appButton type="submit" [disabled]="!isFormValid()">
+      Weiter
+    </button>
+  </form>
+</app-auth-layout>
