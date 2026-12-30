@@ -1,0 +1,14 @@
+<app-auth-layout>
+  <app-auth-title heading="Willkommen">
+    <p>Du bist angemeldet.</p>
+  </app-auth-title>
+  <button
+    class="log-out-button"
+    appButton
+    type="button"
+    [disabled]="authService.isSaving()"
+    (click)="logOut()"
+  >
+    Log out
+  </button>
+</app-auth-layout>
