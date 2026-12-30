@@ -12,6 +12,7 @@
 }
 
 .auth-header {
+  grid-area: 1 / 1;
   justify-self: start;
 }
 
@@ -25,6 +26,7 @@
 }
 
 .auth-card {
+  grid-row: 2;
   align-self: center;
   width: 100%;
   max-width: 37.875rem;
@@ -32,6 +34,10 @@
   border-radius: 1.875rem;
   background-color: var(--color-surface);
   box-shadow: var(--shadow-header);
+}
+
+.auth-footer {
+  grid-row: 3;
 }
 
 .legal-links {
@@ -61,11 +67,14 @@
 
 @include below-tablet {
   :host {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     padding: 2rem 1rem 1.5rem;
   }
 
-  .auth-header {
-    justify-self: center;
+  .auth-footer {
+    margin-top: auto;
   }
 
   .logo-mark {
@@ -79,7 +88,6 @@
   }
 
   .auth-card {
-    align-self: start;
     padding: 1.25rem;
   }
 
