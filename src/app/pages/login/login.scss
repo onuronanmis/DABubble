@@ -1,0 +1,87 @@
+@use 'mixins' as *;
+
+.login-content {
+  padding-block: 0.625rem;
+}
+
+.login-form {
+  display: grid;
+  margin-top: 2.75rem;
+}
+
+.forgot-link {
+  justify-self: center;
+  padding: 0.3125rem 0.625rem;
+  border-radius: 1.875rem;
+  color: var(--color-primary-light);
+  transition:
+    color var(--transition),
+    background-color var(--transition);
+
+  @include hover {
+    color: var(--color-primary);
+    background-color: var(--color-page);
+  }
+
+  @include focus-ring;
+}
+
+.login-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 1.875rem;
+  margin-top: 2.5rem;
+}
+
+.sign-up-hint {
+  grid-area: 1 / 1;
+  justify-self: end;
+  display: grid;
+  justify-items: center;
+  gap: 0.625rem;
+}
+
+.sign-up-link {
+  padding: 0.5625rem 0.875rem;
+  border: 1px solid transparent;
+  border-radius: 1.875rem;
+  color: var(--color-primary-light);
+  transition:
+    border-color var(--transition),
+    color var(--transition);
+
+  @include hover {
+    border-color: var(--color-line);
+    color: var(--color-primary);
+  }
+
+  @include focus-ring;
+}
+
+@include below-tablet {
+  .login-content {
+    padding-block: 0.9375rem 1rem;
+  }
+
+  .login-form {
+    margin-top: 1.25rem;
+  }
+
+  .login-actions {
+    gap: 0.75rem 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .sign-up-hint {
+    gap: 1.25rem;
+    margin-top: 0.5rem;
+  }
+
+  .sign-up-link {
+    padding: 0.5rem 1.0625rem;
+    border-color: var(--color-primary-light);
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+}
