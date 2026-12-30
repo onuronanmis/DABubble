@@ -1,0 +1,47 @@
+@if (isIntroVisible()) {
+  <app-login-intro (finished)="isIntroVisible.set(false)" />
+}
+<app-auth-layout>
+  <div class="login-content">
+    <app-auth-title heading="Anmeldung">
+      <p>Wir empfehlen dir, die E-Mail-Adresse zu nutzen, die du bei der Arbeit verwendest.</p>
+    </app-auth-title>
+    <form class="login-form" novalidate [formGroup]="form" (ngSubmit)="logIn()">
+      <app-input-field
+        inputId="login-email"
+        label="beispielname@email.com"
+        icon="mail"
+        keyboard="email"
+        autocomplete="email"
+        [control]="form.controls.email"
+        [errorMessages]="emailErrors"
+      />
+      <app-input-field
+        inputId="login-password"
+        label="Passwort"
+        icon="lock"
+        type="password"
+        autocomplete="current-password"
+        [control]="form.controls.password"
+        [errorMessages]="passwordErrors"
+      />
+      <a class="forgot-link" routerLink="/forgot-password">Passwort vergessen?</a>
+      <div class="login-actions">
+        <button appButton type="submit" [disabled]="authService.isSaving()">Anmelden</button>
+        <button
+          appButton
+          variant="secondary"
+          type="button"
+          [disabled]="authService.isSaving()"
+          (click)="logInAsGuest()"
+        >
+          Gäste-Login
+        </button>
+      </div>
+    </form>
+  </div>
+  <div class="sign-up-hint" authHint>
+    <p>Neu bei DABubble?</p>
+    <a class="sign-up-link" routerLink="/sign-up">Konto erstellen</a>
+  </div>
+</app-auth-layout>
