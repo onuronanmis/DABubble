@@ -9,7 +9,9 @@
   <ng-content />
 </main>
 
-<footer>
+<ng-content select="[authHint]" />
+
+<footer class="auth-footer">
   <nav aria-label="Rechtliches">
     <ul class="legal-links">
       <li><a class="legal-link" routerLink="/legal-notice">Impressum</a></li>
