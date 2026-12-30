@@ -1,6 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 
 const TOAST_DURATION = 2500;
+const FAILURE_MESSAGE = 'Das hat nicht geklappt. Bitte versuche es noch einmal.';
 
 /** Controls the short message that confirms an action or reports an error. */
 @Injectable({
@@ -23,5 +24,10 @@ export class ToastService {
     this.message.set(message);
     this.icon.set(icon);
     this.timeoutId = setTimeout(() => this.message.set(''), TOAST_DURATION);
+  }
+
+  /** Shows the general message for a request that failed. */
+  showFailure(): void {
+    this.showToast(FAILURE_MESSAGE);
   }
 }
