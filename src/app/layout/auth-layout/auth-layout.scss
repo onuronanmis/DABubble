@@ -1,9 +1,10 @@
 @use 'mixins' as *;
 
 :host {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  justify-items: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: 1.5rem;
   max-width: 120rem;
   min-height: 100dvh;
@@ -12,7 +13,7 @@
 }
 
 .auth-header {
-  justify-self: start;
+  align-self: flex-start;
 }
 
 .logo-link {
@@ -24,10 +25,20 @@
   @include focus-ring;
 }
 
+.logo-mark {
+  width: 4.375rem;
+  height: 4.375rem;
+}
+
+.logo-name {
+  width: 9.8125rem;
+  height: 1.5rem;
+}
+
 .auth-card {
-  align-self: center;
   width: 100%;
   max-width: 37.875rem;
+  margin-block: auto;
   padding: 2.5rem 3.3125rem;
   border-radius: 1.875rem;
   background-color: var(--color-surface);
@@ -65,7 +76,11 @@
   }
 
   .auth-header {
-    justify-self: center;
+    align-self: center;
+  }
+
+  .auth-footer {
+    margin-top: auto;
   }
 
   .logo-mark {
@@ -79,7 +94,7 @@
   }
 
   .auth-card {
-    align-self: start;
+    margin-block: 0;
     padding: 1.25rem;
   }
 

@@ -1,21 +1,24 @@
 @use 'mixins' as *;
 
 :host {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 2rem;
   font-size: 1.25rem;
   text-align: center;
 }
 
 .title-row {
-  display: grid;
-  grid-template-columns: 2.5rem 1fr;
+  display: flex;
   margin-inline: -1.3125rem 0.25rem;
 }
 
 .back-link {
-  display: grid;
-  place-items: center;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
   height: 2.5rem;
   margin-top: 0.3125rem;
   border-radius: 50%;
@@ -40,6 +43,7 @@
 }
 
 .page-title {
+  flex-grow: 1;
   font-size: 2.875rem;
   line-height: 3.4375rem;
   color: var(--color-primary);
@@ -52,8 +56,8 @@
   }
 
   .title-row {
-    grid-template-columns: 2.5rem 1fr 2.5rem;
     margin-inline: 0;
+    padding-right: 2.5rem;
   }
 
   .back-link {

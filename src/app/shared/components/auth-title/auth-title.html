@@ -1,7 +1,9 @@
-<div class="title-row">
-  <a class="back-link" aria-label="Zurück" [routerLink]="backRoute()">
-    <span class="back-icon"></span>
-  </a>
+<div [class.title-row]="backRoute()">
+  @if (backRoute()) {
+    <a class="back-link" aria-label="Zurück" [routerLink]="backRoute()">
+      <span class="back-icon"></span>
+    </a>
+  }
   <h1 class="page-title">{{ heading() }}</h1>
 </div>
 <ng-content />

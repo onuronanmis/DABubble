@@ -1,25 +1,27 @@
 @use 'mixins' as *;
 
 .avatar-content {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   max-width: 29.5rem;
   margin: 3.5rem auto 0;
 }
 
 .avatar-preview {
-  justify-self: center;
+  align-self: center;
   width: 10.5rem;
   height: 10.5rem;
   border-radius: 50%;
 }
 
 .empty-preview {
-  display: grid;
+  display: flex;
   padding: 1rem;
   background-color: var(--color-primary-light);
 
   &::before {
     content: '';
+    flex-grow: 1;
     background-color: var(--color-page);
     mask: url('/img/icons/person-filled.svg') center / contain no-repeat;
   }

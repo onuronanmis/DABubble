@@ -10,7 +10,6 @@ import { Button } from '../../shared/components/button/button';
 import { AvatarName } from '../../shared/models/profile.model';
 
 const SUCCESS_MESSAGE = 'Konto erfolgreich erstellt!';
-const FAILURE_MESSAGE = 'Das hat nicht geklappt. Bitte versuche es noch einmal.';
 
 /** The second step of the sign-up: choosing an avatar and creating the account. */
 @Component({
@@ -49,7 +48,8 @@ export class ChooseAvatar {
       await this.router.navigateByUrl('/sign-up');
       return;
     }
-    this.toastService.showToast(errorCode ? FAILURE_MESSAGE : SUCCESS_MESSAGE);
-    if (!errorCode) await this.router.navigateByUrl('/');
+    if (errorCode) return this.toastService.showFailure();
+    this.toastService.showToast(SUCCESS_MESSAGE);
+    await this.router.navigateByUrl('/');
   }
 }

@@ -1,0 +1,113 @@
+@use 'mixins' as *;
+
+:host {
+  --mark-size: 4.375rem;
+  --name-width: 9.8125rem;
+  --logo-width: calc(var(--mark-size) + 1rem + var(--name-width));
+  --logo-top: 4.6875rem;
+  --logo-left: calc(max(0px, (100cqw - 120rem) / 2) + 4.6875rem);
+  --logo-scale: 2.67;
+  --start-x: calc(50cqw - var(--logo-left) - var(--mark-size) / 2);
+  --start-y: calc(50cqh - var(--logo-top) - var(--mark-size) / 2);
+  --name-shift: calc((var(--logo-width) - var(--mark-size)) / 2 * var(--logo-scale));
+
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  container-type: size;
+  overflow: hidden;
+  background-color: var(--color-page);
+  animation: intro-fade-out 300ms ease-out 2300ms both;
+}
+
+.intro-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#797ef3, #2f36e5);
+  animation: gradient-fade-out 800ms ease-in-out 1500ms both;
+}
+
+.intro-logo {
+  position: absolute;
+  top: var(--logo-top);
+  left: var(--logo-left);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transform-origin: calc(var(--mark-size) / 2) center;
+  animation: logo-move 2300ms ease-in-out both;
+}
+
+.intro-mark {
+  width: var(--mark-size);
+  height: var(--mark-size);
+}
+
+.intro-name {
+  width: var(--name-width);
+  height: 1.5rem;
+  background-color: var(--color-text);
+  mask: url('/img/logo-name.svg') left center / contain no-repeat;
+  animation: name-appear 2300ms ease-in-out both;
+}
+
+@keyframes logo-move {
+  0%,
+  20% {
+    transform: translate(var(--start-x), var(--start-y)) scale(var(--logo-scale));
+  }
+
+  40%,
+  65% {
+    transform: translate(calc(var(--start-x) - var(--name-shift)), var(--start-y))
+      scale(var(--logo-scale));
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes name-appear {
+  0%,
+  20% {
+    background-color: var(--color-surface);
+    clip-path: inset(0 100% 0 0);
+  }
+
+  40% {
+    clip-path: inset(0);
+  }
+
+  65% {
+    background-color: var(--color-surface);
+  }
+}
+
+@keyframes gradient-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes intro-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@include below-tablet {
+  :host {
+    --mark-size: 3.5rem;
+    --name-width: 8.4375rem;
+    --logo-top: 2rem;
+    --logo-left: calc((100cqw - var(--logo-width)) / 2);
+    --logo-scale: 1.28;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    display: none;
+  }
+}

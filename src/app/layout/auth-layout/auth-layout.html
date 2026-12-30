@@ -1,7 +1,7 @@
 <header class="auth-header">
   <a class="logo-link" routerLink="/" aria-label="DABubble, zur Anmeldung">
-    <img class="logo-mark" src="img/logo.svg" alt="" width="70" height="70" />
-    <img class="logo-name" src="img/logo-name.svg" alt="" width="157" height="24" />
+    <img class="logo-mark" src="img/logo.svg" alt="" />
+    <img class="logo-name" src="img/logo-name.svg" alt="" />
   </a>
 </header>
 
@@ -9,7 +9,9 @@
   <ng-content />
 </main>
 
-<footer>
+<ng-content select="[authHint]" />
+
+<footer class="auth-footer">
   <nav aria-label="Rechtliches">
     <ul class="legal-links">
       <li><a class="legal-link" routerLink="/legal-notice">Impressum</a></li>
